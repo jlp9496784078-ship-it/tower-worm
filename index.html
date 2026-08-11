@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070b0f">
+  <title>WORMHUNT — Survival Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <canvas id="game" aria-label="Wormhunt survival arena"></canvas>
+    <div class="atmosphere"></div>
+    <div id="damageFlash" class="damage-flash"></div>
+
+    <header class="hud top-hud">
+      <div class="brand"><i></i><div><b>WORMHUNT</b><span>SURVIVAL ARENA</span></div></div>
+      <div class="run-stats">
+        <div><small>SURVIVED</small><strong id="time">00:00</strong></div>
+        <i></i>
+        <div><small>BEST</small><strong id="best">00:00</strong></div>
+      </div>
+    </header>
+
+    <aside id="target" class="target-panel">
+      <div class="target-pulse"></div>
+      <div><small>ACTIVE HUNT</small><strong id="targetName">SCANNING</strong></div>
+      <span id="targetTimer">--</span>
+    </aside>
+
+    <section class="health-panel">
+      <div class="health-copy"><span>VITALS</span><strong id="healthText">100</strong></div>
+      <div class="health-track"><i id="healthFill"></i></div>
+      <small id="statusText">STAY MOBILE</small>
+    </section>
+
+    <div id="targetWarning" class="warning hidden"><i></i> THE WORM IS HUNTING YOU</div>
+    <div id="hitMessage" class="hit-message">WORM HIT <b>-22</b></div>
+    <div class="crosshair"><i></i><i></i><i></i><i></i></div>
+
+    <section id="start" class="overlay">
+      <div class="eyebrow"><i></i> SURVIVAL PROTOCOL 01</div>
+      <h1>OUTRUN<br><em>THE HUNT.</em></h1>
+      <p>One player is actively hunted. Everyone can still be hurt.<br>Use cover, collect medkits, and survive as long as possible.</p>
+      <button id="play">ENTER THE ARENA <span>→</span></button>
+      <div class="controls">
+        <span><b>WASD</b> MOVE</span><span><b>SPACE</b> JUMP</span><span><b>SHIFT</b> SPRINT</span><span><b>MOUSE</b> LOOK</span>
+      </div>
+    </section>
+
+    <section id="death" class="overlay hidden">
+      <div class="eyebrow danger-copy"><i></i> RUN TERMINATED</div>
+      <h1>YOU WERE<br><em>CONSUMED.</em></h1>
+      <p id="result"></p>
+      <button id="retry">RUN IT BACK <span>↻</span></button>
+    </section>
+
+    <section id="renderError" class="overlay hidden compact">
+      <div class="eyebrow danger-copy"><i></i> DISPLAY INTERRUPTED</div>
+      <h2>THE ARENA LOST CONNECTION</h2>
+      <p>Refresh the page to restore the game.</p>
+    </section>
+
+    <div class="mobile-controls">
+      <div class="dpad"><button data-key="forward">▲</button><button data-key="left">◀</button><button data-key="back">▼</button><button data-key="right">▶</button></div>
+      <button data-key="jump" class="jump-button">JUMP</button>
+    </div>
+
+    <footer><span><i class="live-dot"></i><b id="aliveCount">4</b> SURVIVORS</span><span>MEDKITS RESTORE 28 HP</span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
